@@ -7,8 +7,9 @@ import dev.tc4port.thaumcraft.api.aspect.AspectApi;
 import dev.tc4port.thaumcraft.api.aspect.AspectBlendMode;
 import dev.tc4port.thaumcraft.api.aspect.AspectDefinition;
 import dev.tc4port.thaumcraft.api.aspect.AspectId;
-import dev.tc4port.thaumcraft.client.EffectAtlases;
+import dev.tc4port.thaumcraft.api.client.EffectSequence;
 import dev.tc4port.thaumcraft.api.client.ThaumcraftClientRenderApi;
+import dev.tc4port.thaumcraft.api.client.ThaumcraftClientRenderApiCommon.EffectFrame;
 import fr.wind_blade.isorropia.client.model.RenderColors;
 import fr.wind_blade.isorropia.common.tiles.TileVortex;
 import net.minecraft.client.Minecraft;
@@ -26,17 +27,14 @@ import java.util.Map;
 
 /**
  * Thaumic Horizons' vortex. TH copied Thaumcraft's aura-node renderer for this, so we follow TC4R's own
- * {@code AuraNodeRenderer}: each stored aspect is a camera-facing, in-plane-spinning strip of the shared node atlas
+ * {@code AuraNodeRenderer}: each stored aspect uses a camera-facing, in-plane-spinning frame of the node artwork
  * tinted to the aspect's colour, and the rift core is a rotating quad of {@code misc/vortex.png} that swells with the
  * warm-up and shrinks again as the rift collapses. Once six attenuator beams are holding it, the core gives way to a
  * bright node strip, exactly as TH swapped it.
  */
 public class RenderVortex implements BlockEntityRenderer<TileVortex> {
-    private static final ResourceLocation NODES = ResourceLocation.fromNamespaceAndPath("thaumcraft",
-            "textures/misc/nodes.png");
     private static final ResourceLocation CORE = ResourceLocation.fromNamespaceAndPath("thaumcraft",
             "textures/misc/vortex.png");
-    private static final int FRAMES = 32;
     private static final int MAX_BEAMS = 6;
     private static final float VIEW_DISTANCE = 64.0F;
     /** The core's full radius once the rift has matured. */
@@ -64,7 +62,9 @@ public class RenderVortex implements BlockEntityRenderer<TileVortex> {
         }
         float alpha = (float) ((VIEW_DISTANCE - distance) / VIEW_DISTANCE);
         long nanoTime = System.nanoTime();
-        int frame = Math.floorMod((int) (nanoTime / 40_000_000L + vortex.getBlockPos().getX()), FRAMES);
+        long frameTime = nanoTime / 40_000_000L + vortex.getBlockPos().getX();
+        var aspectFrame = ThaumcraftClientRenderApi.effectFrame(EffectSequence.NODE_ASPECT,
+                Math.floorMod(frameTime, EffectSequence.NODE_ASPECT.frames()));
         long animationTime = nanoTime / 5_000_000L;
         int beams = vortex.beams();
         int count = vortex.count();
@@ -89,10 +89,10 @@ public class RenderVortex implements BlockEntityRenderer<TileVortex> {
             lastAngle = angle;
             boolean isAdditive = definition.blendMode() == AspectBlendMode.ADDITIVE;
             float aspectAlpha = alpha * (isAdditive ? 1.0F : 1.5F) / Math.max(1.0F, aspectCount / 2.0F);
-            emitStrip(poseStack,
-                    isAdditive ? buffers.getBuffer(ThaumcraftClientRenderApi.legacyLinearAdditiveBillboard(NODES))
-                            : buffers.getBuffer(ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(NODES)),
-                    frame, 0, scale, angle, definition.color(), aspectAlpha);
+            VertexConsumer vertices = buffers.getBuffer(isAdditive
+                    ? ThaumcraftClientRenderApi.legacyLinearAdditiveBillboard(aspectFrame.texture())
+                    : ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(aspectFrame.texture()));
+            emitFrame(poseStack, vertices, aspectFrame, scale, angle, definition.color(), aspectAlpha);
             index++;
         }
 
@@ -109,21 +109,18 @@ public class RenderVortex implements BlockEntityRenderer<TileVortex> {
             emitQuad(poseStack, buffers.getBuffer(ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(CORE)),
                     coreRadius, coreAngle, 0xFFFFFF, alpha * 0.8F);
         } else {
-            emitStrip(poseStack, buffers.getBuffer(ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(NODES)),
-                    frame, 2, 0.4F, lastAngle, 0xFFFFFF, alpha);
+            var darkFrame = ThaumcraftClientRenderApi.effectFrame(EffectSequence.NODE_DARK,
+                    Math.floorMod(frameTime, EffectSequence.NODE_DARK.frames()));
+            VertexConsumer vertices = buffers.getBuffer(
+                    ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(darkFrame.texture()));
+            emitFrame(poseStack, vertices, darkFrame, 0.4F, lastAngle, 0xFFFFFF, alpha);
         }
         poseStack.popPose();
     }
 
-    /** One cell of the node atlas: the frame runs along U, the strip along V. */
-    private static void emitStrip(PoseStack poseStack, VertexConsumer vertices, int frame, int strip, float radius,
+    private static void emitFrame(PoseStack poseStack, VertexConsumer vertices, EffectFrame frame, float radius,
             float angle, int colour, float alpha) {
-        float u0 = frame / (float) FRAMES;
-        float u1 = (frame + 1.0F) / FRAMES;
-        float v0 = strip / (float) FRAMES;
-        float v1 = (strip + 1.0F) / FRAMES;
-        var uv = EffectAtlases.NODES.uv( u0, u1, v0, v1);
-        quad(poseStack, vertices, radius, angle, colour, alpha, uv.u0(), uv.v0(), uv.u1(), uv.v1());
+        quad(poseStack, vertices, radius, angle, colour, alpha, frame.u0(), frame.v0(), frame.u1(), frame.v1());
     }
 
     /** The core is a whole texture, not an atlas cell. */

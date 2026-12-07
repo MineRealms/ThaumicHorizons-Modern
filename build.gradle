@@ -353,6 +353,7 @@ tasks.register('verifyPublicApiIntegrations', JavaCompile) {
         include '**/common/tiles/TileVisDynamo.java', '**/common/tiles/TileEssentiaDynamo.java'
         include '**/common/tiles/TileEtherealShard.java'
         include '**/common/menu/MorphicFingersMenu.java'
+        include '**/client/renderer/tiles/RenderEtherealShard.java', '**/client/renderer/tiles/RenderVortex.java'
     })
     classpath = files(provider {
         sourceSets.main.compileClasspath.filter { !it.name.startsWith('thaumcraft-') }

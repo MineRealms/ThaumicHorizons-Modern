@@ -24,15 +24,12 @@ import org.joml.Matrix4f;
  */
 public class VisDynamoScreen extends AbstractContainerScreen<VisDynamoMenu> {
     private static final ResourceLocation TEXTURE = Isorropia.id("textures/gui/guidynamo.png");
-    private static final ResourceLocation PARTICLES = ResourceLocation.fromNamespaceAndPath("thaumcraft",
-            "textures/misc/particles.png");
     /** Where TH drew each switch, in button order. */
     private static final int[][] ICONS = {{11, 12}, {83, 11}, {11, 45}, {83, 45}, {11, 78}, {83, 78}};
     /** Where TH looked for each click; its second row sits two pixels above where it is drawn. */
     private static final int[][] HITS = {{11, 12}, {83, 12}, {11, 43}, {83, 43}, {11, 78}, {83, 78}};
     /** TH's flash lasts eight rendered frames. */
     private static final int FLASH_FRAMES = 8;
-    private static final float FLASH_CELL = 0.0624375F;
 
     private int flashTimer;
     private int flashX;

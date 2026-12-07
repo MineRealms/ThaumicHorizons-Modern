@@ -22,8 +22,6 @@ RES = os.path.join(ROOT, 'src', 'main', 'resources')
 DATA = os.path.join(RES, 'data', 'isorropia')
 ASSETS = os.path.join(RES, 'assets', 'isorropia')
 JAVA = os.path.join(ROOT, 'src', 'main', 'java', 'fr', 'wind_blade', 'isorropia', 'common')
-DEFAULT_TC4R = os.path.join(ROOT, 'local-repo', 'dev', 'tc4port', 'thaumcraft-forge', '0.1.0-20732',
-                            'thaumcraft-forge-0.1.0-20732.jar')
 # The 1.20.1 client jar the vanilla checks read. The legacyforge node runs on ModDevGradle, which
 # writes it as a NeoFormRuntime artifact under the node's build directory; the older ForgeGradle 6
 # layout kept it in the Gradle cache, and NFRT's own cache holds the pre-strip client jar. All three
@@ -72,6 +70,12 @@ def ns(value, default='thaumcraft'):
 def load_json(path):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
+
+
+def find_tc4r_jar():
+    repository = os.path.join(ROOT, 'local-repo')
+    group, artifact, version = load_json(os.path.join(repository, 'DEPENDENCIES.json'))['coordinate'].split(':')
+    return os.path.join(repository, *group.split('.'), artifact, version, f'{artifact}-{version}.jar')
 
 
 class Jar:
@@ -153,7 +157,7 @@ def collect_mod_loaded(node, out=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--tc4r-jar', default=DEFAULT_TC4R)
+    parser.add_argument('--tc4r-jar', default=find_tc4r_jar())
     parser.add_argument('--vanilla-jar', default=find_vanilla_jar())
     args = parser.parse_args()
 

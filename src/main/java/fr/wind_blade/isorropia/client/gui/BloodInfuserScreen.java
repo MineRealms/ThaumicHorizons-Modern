@@ -37,8 +37,7 @@ public class BloodInfuserScreen extends AbstractContainerScreen<BloodInfuserMenu
     private static final ResourceLocation TEXTURE = Isorropia.id("textures/gui/guibloodinfuser.png");
     private static final ResourceLocation UNKNOWN = ResourceLocation.fromNamespaceAndPath("thaumcraft",
             "textures/aspects/_unknown.png");
-    private static final ResourceLocation PARTICLES = ResourceLocation.fromNamespaceAndPath("thaumcraft",
-            "textures/misc/particles.png");
+    private static final ResourceLocation PARTICLES = Isorropia.id("textures/misc/particles.png");
     private static final int FLASH_FRAMES = 8;
     private static final float FLASH_CELL = 0.0624375F;
 
@@ -317,11 +316,16 @@ public class BloodInfuserScreen extends AbstractContainerScreen<BloodInfuserMenu
         Matrix4f pose = graphics.pose().last().pose();
         float x = this.flashX;
         float y = this.flashY;
+        // Row eight, every other cell starting at column eight, with wraparound.
+        float u0 = (8 + this.flashTimer * 2) % 16 / 16.0F;
+        float u1 = u0 + FLASH_CELL;
+        float v0 = 0.5F;
+        float v1 = v0 + FLASH_CELL;
         QuadBatch quads = QuadBatch.positionTexColor(pose);
-        quads.vertex(x, y + 16.0F, 0.0F, FLASH_CELL + this.flashTimer / 8.0F + 0.5F, 0.5F + FLASH_CELL, red, green, blue, 1.0F);
-        quads.vertex(x + 16.0F, y + 16.0F, 0.0F, FLASH_CELL + this.flashTimer / 8.0F + 0.5F, 0.5F, red, green, blue, 1.0F);
-        quads.vertex(x + 16.0F, y, 0.0F, this.flashTimer / 8.0F + 0.5F, 0.5F, red, green, blue, 1.0F);
-        quads.vertex(x, y, 0.0F, this.flashTimer / 8.0F + 0.5F, 0.5F + FLASH_CELL, red, green, blue, 1.0F);
+        quads.vertex(x, y + 16.0F, 0.0F, u1, v1, red, green, blue, 1.0F);
+        quads.vertex(x + 16.0F, y + 16.0F, 0.0F, u1, v0, red, green, blue, 1.0F);
+        quads.vertex(x + 16.0F, y, 0.0F, u0, v0, red, green, blue, 1.0F);
+        quads.vertex(x, y, 0.0F, u0, v1, red, green, blue, 1.0F);
         quads.draw();
         RenderSystem.disableBlend();
     }

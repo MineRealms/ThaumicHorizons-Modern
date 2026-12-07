@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import dev.tc4port.thaumcraft.api.aspect.AspectApi;
 import dev.tc4port.thaumcraft.api.aspect.AspectDefinition;
 import dev.tc4port.thaumcraft.api.aspect.AspectId;
-import dev.tc4port.thaumcraft.client.EffectAtlases;
+import dev.tc4port.thaumcraft.api.client.EffectSequence;
 import dev.tc4port.thaumcraft.api.client.ThaumcraftClientRenderApi;
 import fr.wind_blade.isorropia.client.model.RenderColors;
 import fr.wind_blade.isorropia.client.model.EtherealShardModel;
@@ -31,9 +31,7 @@ import java.util.Random;
 /** TH's floating ModelCrystal, orbiting aspect glyphs and scrolling, two-plane vis transfer ribbon. */
 public class RenderEtherealShard implements BlockEntityRenderer<TileEtherealShard> {
     private static final ResourceLocation CRYSTAL = texture("models/crystal.png");
-    private static final ResourceLocation GLYPHS = texture("misc/nodes.png");
     private static final ResourceLocation BEAM = texture("misc/wispy.png");
-    private static final int GLYPH_FRAMES = 32;
     private static final float BOB = 0.1F;
     private static final float BEAM_HALF_WIDTH = 0.15F;
     private static final int BEAM_STEPS_PER_BLOCK = 8;
@@ -96,11 +94,10 @@ public class RenderEtherealShard implements BlockEntityRenderer<TileEtherealShar
         if (aspects.isEmpty()) {
             return;
         }
-        int frame = Mth.floor(rotation) % GLYPH_FRAMES;
-        // TH samples strip 1. The current TC4R atlas pads every cell, so raw 1/32 UVs are not sufficient.
-        var uv = EffectAtlases.NODES.uv(
-                frame / 32.0F, (frame + 1) / 32.0F, 1.0F / 32.0F, 2.0F / 32.0F);
-        VertexConsumer vertices = buffers.getBuffer(ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(GLYPHS));
+        int frame = Math.floorMod(Mth.floor(rotation), EffectSequence.NODE_NORMAL.frames());
+        var uv = ThaumcraftClientRenderApi.effectFrame(EffectSequence.NODE_NORMAL, frame);
+        VertexConsumer vertices = buffers.getBuffer(
+                ThaumcraftClientRenderApi.legacyLinearTranslucentBillboard(uv.texture()));
         float step = Mth.TWO_PI / aspects.size();
         float radians = rotation * Mth.DEG_TO_RAD;
         int index = 0;

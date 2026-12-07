@@ -1,23 +1,23 @@
 {
-  "coordinate": "dev.tc4port:thaumcraft-neoforge:0.1.0-20777",
-  "runtime_version": "4.2.3.5-1.21.1-port.0.1.0-20777",
-  "source": "TC4R vis cost sources, worktable flow and aspect-keyed Vis (thaumcraft-4-reconstructed build 20777)",
+  "coordinate": "dev.tc4port:thaumcraft-neoforge:0.1.0-20794",
+  "runtime_version": "4.2.3.5-1.21.1-port.0.1.0-20794",
+  "source": "thaumcraft-4-reconstructed 68f2d7c32fcae1ca77127d03a643732f560626c0 (TC4R build 20794)",
   "artifacts": [
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20777/thaumcraft-neoforge-0.1.0-20777-api.jar",
-      "sha256": "e0f5072c7b1f29df652457c7a745e2fb1c8f30150f9c66dea3b48a84aab974cd"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20794/thaumcraft-neoforge-0.1.0-20794-api.jar",
+      "sha256": "9c16e1c3450001f57b2dc670b2e39a812504c515c5654e20234c09b2afbb5b4a"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20777/thaumcraft-neoforge-0.1.0-20777-sources.jar",
-      "sha256": "ca3548e5e7084c438e3ad164591d40e23ad3cd98a0bc9b17d523de6a3ad853c8"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20794/thaumcraft-neoforge-0.1.0-20794-sources.jar",
+      "sha256": "25cde04665183f64368a0b23a5e1eee288a4caf9699df3f2fac1c12265c46b6c"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20777/thaumcraft-neoforge-0.1.0-20777.jar",
-      "sha256": "9e5123fe1459fdc42377f535c845431e7a8929c2a617731745606ccc80a7454d"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20794/thaumcraft-neoforge-0.1.0-20794.jar",
+      "sha256": "0a4a7bc72a0a2519f5c90a7fbdeaa1fa461e1832965e0ca243e1245ec8bf5416"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20777/thaumcraft-neoforge-0.1.0-20777.pom",
-      "sha256": "4dc0e8baae3995f2df9a38a3bfb522b7946bd61128ca25991912eeaf72f41e3c"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20794/thaumcraft-neoforge-0.1.0-20794.pom",
+      "sha256": "06faedc2e3b7a3f6845b0035089f0c96b34c989e320a9413f8316737b23bd41d"
     }
   ]
 }
