@@ -101,7 +101,11 @@ public class TileSlot extends BlockEntity {
         if (!(this.level instanceof ServerLevel server) || !(player instanceof ServerPlayer)) {
             return;
         }
-        PocketPlaneStore store = PocketPlaneStore.get(player.getServer());
+        ServerLevel pocket = PocketPlane.level(server.getServer());
+        if (pocket == null) {
+            return;
+        }
+        PocketPlaneStore store = PocketPlaneStore.get(server.getServer());
         int which = PocketGateways.firstAvailablePortal(store, this.planeId);
         if (which == 0) {
             return;
@@ -148,12 +152,9 @@ public class TileSlot extends BlockEntity {
         }
         this.which = which;
         this.portalOpen = true;
-        ServerLevel pocket = PocketPlane.level(server.getServer());
-        if (pocket != null) {
-            // The visitor lands in the middle of the plane-side opening, which is two below the receptacle.
-            PocketGateways.makePortal(pocket, store, this.planeId, which, this.worldPosition.getX(),
-                    this.worldPosition.getY() - 2, this.worldPosition.getZ(), server.dimension());
-        }
+        // The visitor lands in the middle of the plane-side opening, which is two below the receptacle.
+        PocketGateways.makePortal(pocket, store, this.planeId, which, this.worldPosition.getX(),
+                this.worldPosition.getY() - 2, this.worldPosition.getZ(), server.dimension());
         this.level.playSound(null, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5,
                 this.worldPosition.getZ() + 0.5, ThaumcraftContent.sound("wand"), SoundSource.BLOCKS, 1.0F, 1.0F);
         sync();
