@@ -18,7 +18,8 @@ CI receives both Maven trees as one `.tar.gz` whose root holds this directory's
 contents, served through the `TC4R_ARCHIVE_URL` repository variable and
 `TC4R_ARCHIVE_TOKEN` secret; see `.github/actions/forge-setup`.
 
-For TC4R 20794, use the runtime, API and sources JARs from the 1.20.1-forge-20794-dev.zip / 1.21.1-neoforge-20794-dev.zip kits plus their release zips, renamed to the paths in the manifests.
+Use the TC4R 20816 builds from the revision recorded in the manifests for both loaders.
+The API and runtime must include `BiomeOverrideApi.restoreLoadedColumn`.
 Use the following POM with a final newline, replacing `LOADER` with `forge`
 or `neoforge`.
 
@@ -27,6 +28,6 @@ or `neoforge`.
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.tc4port</groupId>
   <artifactId>thaumcraft-LOADER</artifactId>
-  <version>0.1.0-20794</version>
+  <version>0.1.0-20816</version>
 </project>
 ```

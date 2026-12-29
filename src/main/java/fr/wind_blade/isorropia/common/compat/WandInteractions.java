@@ -75,20 +75,22 @@ public final class WandInteractions {
             WandContinuation<FocusUseContext, FocusUseResult> next) {
         if (use.hand() != InteractionHand.MAIN_HAND || use.target() != FocusTargetKind.BLOCK
                 || !(use.hit() instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
-                || VisCompat.wandView(use.carrier()).isEmpty() || !ResearchApi.isComplete(use.player(), CURATIVE_VAT)) {
+                || !ResearchApi.isComplete(use.player(), CURATIVE_VAT)) {
             return next.proceed(use);
         }
         Level level = use.player().level();
         if (VatStructure.isVatBlock(level.getBlockState(hit.getBlockPos()))) return next.proceed(use);
         BlockPos master = VatStructure.findUnformed(level, hit.getBlockPos()).orElse(null);
         if (master == null) return next.proceed(use);
-        var cost = WandVis.craftingCost(use.carrier(), use.player(), VAT_COST, VisCostSource.FORMATION);
+        var opening = WandVis.openPayment(use.carrier());
+        if (opening == null && VisCompat.wandView(use.carrier()).isEmpty()) return next.proceed(use);
+        var cost = WandVis.craftingCost(use.carrier(), opening, use.player(), VAT_COST, VisCostSource.FORMATION);
         if (use.isClientSide()) {
-            return ThaumcraftApiHelper.consumeExactVisFromWand(use.carrier(), use.player(), cost,
+            return ThaumcraftApiHelper.consumeExactVisFromWand(use.carrier(), opening, use.player(), cost,
                     VisAction.SIMULATE, VisCostSource.FORMATION).affordable()
                     ? FocusUseResult.SUCCESS : refusedFormation();
         }
-        boolean formed = WandFormationApi.convert(new UseOnContext(use.player(), use.hand(), hit), cost,
+        boolean formed = WandFormationApi.convert(new UseOnContext(use.player(), use.hand(), hit), opening, cost,
                 () -> VatStructure.matchesUnformed(level, master) && VatStructure.form(level, master), () -> { });
         return formed ? FocusUseResult.SUCCESS : refusedFormation();
     }
