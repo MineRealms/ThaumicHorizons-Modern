@@ -1,13 +1,11 @@
 package fr.wind_blade.isorropia.common.tiles;
 
-import dev.tc4port.thaumcraft.api.aspect.BuiltinAspects;
-import dev.tc4port.thaumcraft.api.aspect.AspectId;
 import dev.tc4port.thaumcraft.api.ThaumcraftApiHelper;
+import dev.tc4port.thaumcraft.api.ThaumcraftContent;
+import dev.tc4port.thaumcraft.api.aspect.BuiltinAspects;
 import dev.tc4port.thaumcraft.api.aspect.VisAction;
-import dev.tc4port.thaumcraft.api.aspect.VisCostSource;
 import dev.tc4port.thaumcraft.api.aspect.VisCost;
-import dev.tc4port.thaumcraft.registry.TCBlocks;
-import dev.tc4port.thaumcraft.registry.TCSounds;
+import dev.tc4port.thaumcraft.api.aspect.VisCostSource;
 import fr.wind_blade.isorropia.common.blocks.BlocksIS;
 import fr.wind_blade.isorropia.common.world.PocketGateways;
 import fr.wind_blade.isorropia.common.world.PocketPlane;
@@ -42,9 +40,9 @@ import java.util.Map;
  */
 public class TileSlot extends BlockEntity {
     /** TH charged two hundred and fifty of each primal to cut a gateway. */
-    private static final Map<AspectId, Integer> GATEWAY_COST = Map.of(
+    private static final VisCost GATEWAY_COST = VisCost.ofWholeVis(Map.of(
             BuiltinAspects.AER, 250, BuiltinAspects.TERRA, 250, BuiltinAspects.IGNIS, 250,
-            BuiltinAspects.AQUA, 250, BuiltinAspects.ORDO, 250, BuiltinAspects.PERDITIO, 250);
+            BuiltinAspects.AQUA, 250, BuiltinAspects.ORDO, 250, BuiltinAspects.PERDITIO, 250));
 
     private boolean hasKeystone;
     private boolean portalOpen;
@@ -103,16 +101,13 @@ public class TileSlot extends BlockEntity {
         if (!(this.level instanceof ServerLevel server) || !(player instanceof ServerPlayer)) {
             return;
         }
-        PocketPlaneStore store = PocketPlaneStore.get(player.getServer());
-        int which = PocketGateways.firstAvailablePortal(store, this.planeId);
-        if (which == 0) {
+        ServerLevel pocket = PocketPlane.level(server.getServer());
+        if (pocket == null) {
             return;
         }
-        VisCost cost = VisCost.ofWholeVis(GATEWAY_COST);
-        // TH asked the wand whether it could pay before validating the wall, and only charged once the portal was cut.
-        // A successful simulate reports affordable, not consumed.
-        if (!ThaumcraftApiHelper.consumeVisFromWand(wand, player, cost, VisAction.SIMULATE,
-                VisCostSource.FORMATION).affordable()) {
+        PocketPlaneStore store = PocketPlaneStore.get(server.getServer());
+        int which = PocketGateways.firstAvailablePortal(store, this.planeId);
+        if (which == 0) {
             return;
         }
         boolean alignedX;
@@ -121,6 +116,11 @@ public class TileSlot extends BlockEntity {
         } else if (checkPortalZ()) {
             alignedX = false;
         } else {
+            return;
+        }
+        // A payment handler can refuse execution. Charge once before changing either side of the gateway.
+        if (!ThaumcraftApiHelper.consumeVisFromWand(wand, null, player, GATEWAY_COST, VisAction.EXECUTE,
+                VisCostSource.FORMATION).consumed()) {
             return;
         }
         this.xAligned = alignedX;
@@ -152,15 +152,11 @@ public class TileSlot extends BlockEntity {
         }
         this.which = which;
         this.portalOpen = true;
-        ServerLevel pocket = PocketPlane.level(server.getServer());
-        if (pocket != null) {
-            // The visitor lands in the middle of the plane-side opening, which is two below the receptacle.
-            PocketGateways.makePortal(pocket, store, this.planeId, which, this.worldPosition.getX(),
-                    this.worldPosition.getY() - 2, this.worldPosition.getZ(), server.dimension());
-        }
-        ThaumcraftApiHelper.consumeVisFromWand(wand, player, cost, VisAction.EXECUTE, VisCostSource.FORMATION);
+        // The visitor lands in the middle of the plane-side opening, which is two below the receptacle.
+        PocketGateways.makePortal(pocket, store, this.planeId, which, this.worldPosition.getX(),
+                this.worldPosition.getY() - 2, this.worldPosition.getZ(), server.dimension());
         this.level.playSound(null, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5,
-                this.worldPosition.getZ() + 0.5, TCSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                this.worldPosition.getZ() + 0.5, ThaumcraftContent.sound("wand"), SoundSource.BLOCKS, 1.0F, 1.0F);
         sync();
     }
 
@@ -169,8 +165,8 @@ public class TileSlot extends BlockEntity {
         if (this.level == null || this.level.isClientSide || !this.portalOpen) {
             return;
         }
-        Block corner = TCBlocks.byId("thaumium_block").get();
-        Block edge = TCBlocks.byId("arcane_stone").get();
+        Block corner = ThaumcraftContent.block("thaumium_block");
+        Block edge = ThaumcraftContent.block("arcane_stone");
         for (int across = -2; across <= 2; across++) {
             for (int down = 0; down >= -4; down--) {
                 if (across == 0 && down == 0) {
@@ -195,7 +191,7 @@ public class TileSlot extends BlockEntity {
             }
         }
         this.level.playSound(null, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5,
-                this.worldPosition.getZ() + 0.5, TCSounds.WAND_FAIL.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                this.worldPosition.getZ() + 0.5, ThaumcraftContent.sound("wandfail"), SoundSource.BLOCKS, 1.0F, 1.0F);
         this.portalOpen = false;
         sync();
     }
@@ -237,8 +233,8 @@ public class TileSlot extends BlockEntity {
 
     /** TH's {@code checkBlocksX}/{@code checkBlocksZ}: thaumium at the four corners, arcane stone along the ring. */
     private boolean checkRing(boolean alignedX) {
-        Block corner = TCBlocks.byId("thaumium_block").get();
-        Block edge = TCBlocks.byId("arcane_stone").get();
+        Block corner = ThaumcraftContent.block("thaumium_block");
+        Block edge = ThaumcraftContent.block("arcane_stone");
         for (int across = -2; across <= 2; across++) {
             for (int down = 0; down >= -4; down--) {
                 if (!isRingCell(across, down)) {

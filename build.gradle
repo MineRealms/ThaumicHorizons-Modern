@@ -344,6 +344,7 @@ tasks.register('verifyPublicApiIntegrations', JavaCompile) {
     source(sourceSets.main.allJava.matching {
         include '**/common/compat/HeldWandTargets.java', '**/common/compat/AuraNodeBonus.java'
         include '**/common/compat/WandInteractions.java', '**/common/compat/VisCompat.java'
+        include '**/common/compat/TaintBridge.java', '**/common/tiles/TileSlot.java'
         include '**/common/focus/AnimationFocus.java', '**/common/focus/IlluminationFocus.java'
         include '**/common/focus/DisintegrationFocus.java', '**/common/focus/LiquefactionFocus.java'
         include '**/common/focus/FocusBlockAuthorization.java'

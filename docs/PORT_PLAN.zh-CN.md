@@ -72,7 +72,7 @@ S2、S3 在独立 worktree 分支上并行（`../Isorropia-wt/s2-data`、`../Iso
 
 - 守墓猫、守护黑豹以 `Cat` 为基类（1.20.1 只有猫可驯服），用猫模型；黑豹恒为驯服、无主人时只是中立护卫，主人留给 S4 注魔 `tame(player)`；皮肤生成时随机 guardian1–3（上游实际恒为 guardian1）。
 - 羊蛛：类别改为 CREATURE，不在和平/远离时消失、不妨碍睡觉、生成时去掉骷髅骑手与药水效果。
-- 腐化猪：吃 `thaumcraft:taint` 标签方块（腐化土/草→泥土，结壳腐化→石头，其余→空气），按 TH 净化该列生物群系；TC4R API 无净化接口，唯一的内部调用集中在 `common/compat/TaintBridge`。目标改为 `thaumcraft:taint_spider`。
+- 噬腐猪会吃掉带有 `#thaumcraft:taint` 标签的方块，将腐化土和腐化草换成泥土，将结壳腐化换成石头，其余方块换成空气。仅在腐化之地调用 `BiomeOverrideApi.restoreLoadedColumn` 恢复所在群系层。它还会主动攻击腐化魔蛛（`thaumcraft:taint_spider`）。
 - 果冻兔：TC4 无区块灵气，生长不再抽 vis（上游本就不看抽取结果）；vitium 兔改为 `FluxApi.consumeNearby` 吸收附近通量。剥一层后 20 tick 无敌，防止火焰/仙人掌每 tick 剥层。ignis 兔名称键改为能命中的 `bunnignis`。
 - 矿猪：矿物表由 `forge:ores/*` 与 `forge:nuggets/*`（无粒则 `forge:dusts/*`）推导，每种材料一条；主矿/其他权重进 `isorropia-common.toml`（默认 1/1 同上游）。`taint_eat_cooldown` 同在该文件。
 - 守墓猫的圣光束：早期用精华流光代替，S7 已换成 TC4R 运行版公开的 `spawnBeam`（TC4 `FXBeam`，照 TH 参数，见 RENDERING）。刷怪蛋配色取 TH 原型（上游全黑）。

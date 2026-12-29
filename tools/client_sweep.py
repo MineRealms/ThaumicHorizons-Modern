@@ -124,7 +124,7 @@ STEPS = [
     ("115_vis_dynamo_gui_screen", ["screen=VisDynamoScreen", "ignisShownOff=true", "clicked=true"], 1),
     ("116_vis_dynamo_gui_check", ["aerOff=true", "clientAerOff=true"], 1),
     # A wand held against a machine does not also run its focus; the control proves the focus does run otherwise.
-    ("117_focus_hold_control", ["install=INSTALLED", "hooked=true"], 2),
+    ("117_focus_hold_control", ["install=INSTALLED", "suppressing=false"], 2),
     ("118_focus_hold_machine", ["controlFires=true"], 3),
     ("119_focus_hold_check", ["using=true", "holding=true", "charging=true", "focusSuppressed=true"], 1),
     ("120_focus_hold_lookaway_check", ["released=true", "clientReleased=true"], 1),

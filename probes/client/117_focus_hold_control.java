@@ -42,4 +42,5 @@ mc.execute(() -> {
     pressed.complete(true);
 });
 pressed.get(10, java.util.concurrent.TimeUnit.SECONDS);
-return "install=" + installed + " hooked=" + fr.wind_blade.isorropia.common.compat.HeldWandTargets.hooked();
+return "install=" + installed + " suppressing="
+        + dev.tc4port.thaumcraft.api.wand.interaction.WandBlockUseApi.isSuppressingFocus(player, 1.0F);
