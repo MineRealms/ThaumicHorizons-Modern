@@ -36,8 +36,8 @@ for (int dx = -3; dx <= 3; dx++) {
 }
 var slotPos = new net.minecraft.core.BlockPos(bx, by, bz);
 level.setBlock(slotPos, fr.wind_blade.isorropia.common.blocks.BlocksIS.SLOT.get().defaultBlockState(), 3);
-var corner = dev.tc4port.thaumcraft.registry.TCBlocks.byId("thaumium_block").get();
-var edge = dev.tc4port.thaumcraft.registry.TCBlocks.byId("arcane_stone").get();
+var corner = dev.tc4port.thaumcraft.api.ThaumcraftContent.block("thaumium_block");
+var edge = dev.tc4port.thaumcraft.api.ThaumcraftContent.block("arcane_stone");
 for (int across = -2; across <= 2; across++) {
     for (int down = 0; down >= -4; down--) {
         if (across == 0 && down == 0) {
@@ -66,10 +66,32 @@ sb.append("hasKeystone=").append(slot.hasKeystone()).append(" plane=").append(sl
 var wand = dev.tc4port.thaumcraft.api.wand.WandApi.createFullyCharged(
         dev.tc4port.thaumcraft.api.wand.WandMaterialId.parse("silverwood_staff"),
         dev.tc4port.thaumcraft.api.wand.WandMaterialId.parse("thaumium"));
-sb.append("wandVis=").append(fr.wind_blade.isorropia.common.compat.VisCompat.wandView(wand).orElseThrow().visCentivis())
-        .append("\n");
+var before = fr.wind_blade.isorropia.common.compat.VisCompat.wandView(wand).orElseThrow().visCentivis();
+sb.append("wandVis=").append(before).append("\n");
+
+// Reject only the real payment. A successful preview must never leave an unpaid portal.
+var attempts = new java.util.concurrent.atomic.AtomicInteger();
+try (var denial = dev.tc4port.thaumcraft.api.wand.pipeline.WandPipelineApi.aroundAll(
+        fr.wind_blade.isorropia.Isorropia.id("gateway_payment_probe"),
+        dev.tc4port.thaumcraft.api.wand.pipeline.WandCastStages.PAYMENT, -200, (payment, next) -> {
+            if (payment.carrier() != wand || payment.action() != dev.tc4port.thaumcraft.api.aspect.VisAction.EXECUTE)
+                return next.proceed(payment);
+            attempts.incrementAndGet();
+            return dev.tc4port.thaumcraft.api.aspect.VisPaymentResult.UNAVAILABLE;
+        })) {
+    slot.makePortal(wand, player);
+}
+if (attempts.get() != 1 || slot.portalOpen() || !level.isEmptyBlock(slotPos.below(2))
+        || !level.getBlockState(slotPos.offset(2, 0, 0)).is(corner)
+        || fr.wind_blade.isorropia.common.world.PocketGateways.firstAvailablePortal(store, id) != 1
+        || !before.equals(fr.wind_blade.isorropia.common.compat.VisCompat.wandView(wand).orElseThrow().visCentivis())) {
+    return "failed_payment_changed_gateway_or_wand";
+}
 
 slot.makePortal(wand, player);
+if (!slot.portalOpen() || before.equals(fr.wind_blade.isorropia.common.compat.VisCompat.wandView(wand).orElseThrow().visCentivis())) {
+    return "paid_gateway_failed";
+}
 sb.append("portalOpen=").append(slot.portalOpen()).append(" which=").append(slot.which()).append("\n");
 sb.append("firstFree=")
         .append(fr.wind_blade.isorropia.common.world.PocketGateways.firstAvailablePortal(store, id)).append("\n");

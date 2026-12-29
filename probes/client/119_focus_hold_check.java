@@ -14,7 +14,7 @@ int ignisSpent = Integer.parseInt(start[1]) - vis.get(ignis);
 int aerSpent = Integer.parseInt(start[0]) - vis.get(aer);
 var dynamo = (fr.wind_blade.isorropia.common.tiles.TileVisDynamo) level.getBlockEntity(dynamoPos);
 var sb = new StringBuilder("using=").append(player.isUsingItem())
-        .append(" holding=").append(fr.wind_blade.isorropia.common.compat.HeldWandTargets.isHolding(player, dynamoPos))
+        .append(" holding=").append(dev.tc4port.thaumcraft.api.wand.interaction.WandBlockUseApi.isSuppressingFocus(player, 1.0F))
         .append(" charging=").append(dynamo.canSupplyVis())
         .append(" focusSuppressed=").append(aerSpent > 0 && aerSpent == ignisSpent && aerSpent % 40 == 0)
         .append(" machineIgnis=").append(ignisSpent).append(" machineAer=").append(aerSpent);
