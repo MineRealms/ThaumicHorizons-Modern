@@ -5,7 +5,7 @@
 （精华、注魔、扫描、多方块、法杖交互）以它的前身 **Thaumic Horizons（1.7.10，TC4）** 为准。
 
 ```text
-当前版本：1.0.17-alpha        mod id：isorropia
+当前版本：1.0.18-alpha        mod id：isorropia
 1.20.1：Forge 47.x（[47,48)）/ Java 17   ·   1.21.1：NeoForge / Java 21
 必需依赖：TC4R 0.1.0-20816（运行版本 4.2.3.5-*-port.0.1.0-20816）、Curios
 ```
@@ -68,7 +68,7 @@ item capability 的第 0 槽读取和抽取材料；每次操作重新查询能�
 颜色与 solar 通过方块状态数据传入。放置条件、事件、取消恢复、声音和统计均由原生路径处理。
 法杖机器操作、治疗缸成型及实体入口保持原有顺序。治疗缸在单次交互内共享法杖计费快照，
 位面传送门在验证框架并成功扣费后才开始转换方块。
-腐化猪吃掉腐化方块时，仅在腐化之地恢复群系。请使用包含 `BiomeOverrideApi.restoreLoadedColumn`
+噬腐猪吃掉腐化方块时，仅在腐化之地恢复群系。请使用包含 `BiomeOverrideApi.restoreLoadedColumn`
 的 TC4R 20816 构建或更新版本，同日更早的构建缺少这个方法。
 
 ```bash
