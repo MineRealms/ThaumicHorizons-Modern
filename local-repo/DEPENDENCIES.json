@@ -1,23 +1,23 @@
 {
-  "coordinate": "dev.tc4port:thaumcraft-forge:0.1.0-20816",
-  "runtime_version": "4.2.3.5-1.20.1-port.0.1.0-20816",
-  "source": "thaumcraft-4-reconstructed 534ccbf5ec01989173ceb30456ba3b4305c81032 (TC4R build 20816)",
+  "coordinate": "dev.tc4port:thaumcraft-forge:0.1.0-20820",
+  "runtime_version": "4.2.3.5-1.20.1-port.0.1.0-20820",
+  "source": "thaumcraft-4-reconstructed 189fee8c913c36c570dc12dfae2308185d0196c4 (TC4R build 20820)",
   "artifacts": [
     {
-      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20816/thaumcraft-forge-0.1.0-20816-api.jar",
-      "sha256": "e21923f0d60b0345428ad6caa0d185cdeb46d03a65c581a87a44a65748987ab9"
+      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20820/thaumcraft-forge-0.1.0-20820-api.jar",
+      "sha256": "de3e197967fa4fcfad9b3dc2c0cf5fe0ced72370d75c13b2fa40f6d87839ec28"
     },
     {
-      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20816/thaumcraft-forge-0.1.0-20816-sources.jar",
-      "sha256": "242b3457deb0777b1a3e0cdf599de837eb74c680817a94907dfcc0e8c050bbfc"
+      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20820/thaumcraft-forge-0.1.0-20820-sources.jar",
+      "sha256": "1a5ed104ee64cfdee89267086e1b6119856be9055e56e3c518837dfd978862f2"
     },
     {
-      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20816/thaumcraft-forge-0.1.0-20816.jar",
-      "sha256": "ecddde2b8aa60bb9d33e9dd710724cfcf57e802632b17a70c760483572890cb7"
+      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20820/thaumcraft-forge-0.1.0-20820.jar",
+      "sha256": "f3695e34ef20cfc73b94b028ac4d6856c18c63d2bd408aac59c261045f3164c5"
     },
     {
-      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20816/thaumcraft-forge-0.1.0-20816.pom",
-      "sha256": "c24c25a27a6731e94a72828da7234775ba781460c3d3b4ad26deeb9f2338d13e"
+      "path": "dev/tc4port/thaumcraft-forge/0.1.0-20820/thaumcraft-forge-0.1.0-20820.pom",
+      "sha256": "c0530913c01374121a096bf268929056e40448d05f2bcd95aec28edfc149c56b"
     }
   ]
 }

@@ -342,6 +342,7 @@ tasks.register('verifyPublicApiIntegrations', JavaCompile) {
     dependsOn tasks.named('compileJava')
     javaCompiler = tasks.named('compileJava', JavaCompile).flatMap { it.javaCompiler }
     source(sourceSets.main.allJava.matching {
+        include '**/common/wand/CrystalWandParts.java'
         include '**/common/compat/HeldWandTargets.java', '**/common/compat/AuraNodeBonus.java'
         include '**/common/compat/WandInteractions.java', '**/common/compat/VisCompat.java'
         include '**/common/compat/TaintBridge.java', '**/common/tiles/TileSlot.java'

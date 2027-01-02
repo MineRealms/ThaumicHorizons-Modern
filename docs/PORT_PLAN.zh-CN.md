@@ -519,7 +519,8 @@ TH 的模型贴图放在 `textures/entity/machines/`（TC4R 会把所有命名�
   研究条目 `isorropia:wispSpawn` / `voidPutty` / `crystalWand`（父级 `planarRift`，CONCEALED），配方页给水晶法杖。
 - **傀儡粉已做（2026-10-14，`8c95531`）**：TH 同一入口里的傀儡粉分支照搬——丢进被压满的裂口的**傀儡动画粉末**
   每捏生成一只**永久虚空傀儡**（`PERMANENT=-420`，无核心，主人=投掷者，TH 的 `spawnWisps` 兄弟分支）。
-  TH 的「水晶法杖不可充能」在 TC4R 没有对应标志，本移植由裂口一次性充满（该法杖也只能这样获得）。
+  TC4R 20820 起，水晶杖芯与杖端由数据包定义为 `runtime_only`。裂口一次性充满法杖，
+  杖芯的 `isorropia:disposable` 绑定随后在 `thaumcraft:vis/change` 阶段阻止回充（探针 `289`）。
 - **工作傀儡系统已做（2026-10-14，`8c95531`）**：TH 的 `EntityGolemTH`（`extends EntityGolemBase`，TC4R 的
   `ThaumcraftGolemEntity` 是 final 且材质表是封闭枚举，不能挂靠）做成**独立 `PathfinderMob`**：
   材质表沿用 TH 的 `EnumGolemTHType`（本移植里是 `AnimatedBlockType` 的 `upgrades`/`carry` 扩展列）；
