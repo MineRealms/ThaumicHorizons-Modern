@@ -73,9 +73,10 @@ item capability 的第 0 槽读取和抽取材料；每次操作重新查询能�
 
 水晶杖芯与杖端由 `data/isorropia/thaumcraft/wand_parts/` 下的 `rod/crystal.json` 和
 `cap/crystal.json` 定义。两者共用惰性水晶杖芯作为物品，设为 `runtime_only`，只能通过裂隙获得成品。
+裂隙只在水晶杖芯和杖端都已加载、成品有可用 Vis 时消耗原料。缺少部件时，惰性水晶杖芯留在原地。
 杖芯在 `thaumcraft:vis/change` 阶段绑定 `isorropia:disposable`，允许消耗和抽取，拒绝回充。
 在支持 `allowsPlainPaymentSimulation()` 的 TC4R 版本上，此绑定允许纯扣款模拟直接比较余额。
-其他处理器需要参与模拟时，仍执行完整管线。实际扣款和回充始终保留一次性限制。
+其他处理器需要参与模拟时，仍执行完整管线。快速模拟不会改变实际扣款和回充的处理顺序。
 数据包可覆盖杖芯定义，移除此绑定后执行 `/reload`，已有的水晶法杖也会恢复充能能力。
 
 ```bash

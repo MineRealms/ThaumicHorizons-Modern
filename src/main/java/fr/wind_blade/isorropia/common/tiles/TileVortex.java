@@ -370,7 +370,9 @@ public class TileVortex extends BlockEntity implements AspectContainerView {
             }
             item.discard();
         } else if (stack.is(ItemsIS.CRYSTAL_WAND.get())) {
-            this.items.add(CrystalWandParts.chargedWand());
+            ItemStack charged = CrystalWandParts.chargedWand();
+            if (charged.isEmpty()) return;
+            this.items.add(charged);
             item.discard();
         } else if (stack.is(ItemsIS.GOLEM_POWDER.get())) {
             this.spawnVoidGolems(level, pos, item);

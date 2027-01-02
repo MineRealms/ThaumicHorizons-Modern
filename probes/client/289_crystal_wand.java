@@ -1,8 +1,17 @@
-// Run on the integrated server with the bundled parts. Only temporary stacks are changed.
+// Run on the integrated test server with the bundled parts. Close the temporary capacity rule before normal crafting.
 var mc = net.minecraft.client.Minecraft.getInstance();
 var player = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
 var access = dev.tc4port.thaumcraft.api.vis.VisAccess.of(player);
+// Even with both materials present, a zero-capacity output must leave the input for the rift to retry.
+try (var zero = dev.tc4port.thaumcraft.api.wand.pipeline.WandPipelineApi.aroundAll(
+        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("isorropia", "probe_crystal_capacity"),
+        dev.tc4port.thaumcraft.api.wand.pipeline.WandQueryStages.CAPACITY, 0, (query, next) -> 0)) {
+    if (!fr.wind_blade.isorropia.common.wand.CrystalWandParts.chargedWand().isEmpty()) {
+        return "FAILED zero-capacity crystal output";
+    }
+}
 var crystal = fr.wind_blade.isorropia.common.wand.CrystalWandParts.chargedWand();
+if (crystal.isEmpty()) return "FAILED missing crystal wand";
 var view = fr.wind_blade.isorropia.common.compat.VisCompat.wandView(crystal).orElseThrow();
 var material = dev.tc4port.thaumcraft.api.wand.WandMaterialId.parse("isorropia:crystal");
 var runtimeOnly = dev.tc4port.thaumcraft.api.wand.WandPartAssemblyMode.RUNTIME_ONLY;
