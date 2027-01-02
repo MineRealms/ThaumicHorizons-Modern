@@ -363,6 +363,7 @@ public class TileVortex extends BlockEntity implements AspectContainerView {
         ItemStack stack = item.getItem();
         if (stack.is(TCItems.VOID_INGOT.get())) {
             this.items.add(new ItemStack(ItemsIS.VOID_PUTTY.get(), stack.getCount()));
+            setChanged();
             item.discard();
         } else if (stack.is(salisMundus())) {
             for (int i = 0; i < stack.getCount(); i++) {
@@ -373,6 +374,7 @@ public class TileVortex extends BlockEntity implements AspectContainerView {
             ItemStack charged = CrystalWandParts.chargedWand();
             if (charged.isEmpty()) return;
             this.items.add(charged);
+            setChanged();
             item.discard();
         } else if (stack.is(ItemsIS.GOLEM_POWDER.get())) {
             this.spawnVoidGolems(level, pos, item);
