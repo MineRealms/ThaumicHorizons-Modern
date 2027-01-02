@@ -141,6 +141,7 @@ STEPS = [
     ("272_dual_components", ["DUAL_COMPONENTS_OK", "instantTicks=1", "menu=BloodInfuserMenu"], 1),
     ("273_dual_item_icons", ["DUAL_ITEM_ICONS_OK count=61"], 1),
     ("274_dual_empty_hand", ["DUAL_EMPTY_HAND_OK menu=VisDynamoMenu"], 1),
+    ("289_crystal_wand", ["CRYSTAL_WAND_OK"], 0),
 ]
 
 

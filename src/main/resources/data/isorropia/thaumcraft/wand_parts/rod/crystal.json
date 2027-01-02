@@ -1,0 +1,19 @@
+{
+  "item": "isorropia:crystal_wand",
+  "capacity": 250,
+  "craft_cost": 99,
+  "texture": "isorropia:textures/models/crystal_rod.png",
+  "assembly_mode": "runtime_only",
+  "glowing": true,
+  "order": 100,
+  "pipeline": {
+    "bindings": [
+      {
+        "id": "isorropia:disposable",
+        "stage": "thaumcraft:vis/change",
+        "handler": "isorropia:disposable",
+        "priority": 0
+      }
+    ]
+  }
+}

@@ -1,50 +1,70 @@
 package fr.wind_blade.isorropia.common.wand;
 
-import dev.tc4port.thaumcraft.api.research.ResearchRequirement;
+import dev.tc4port.thaumcraft.api.vis.VisChangePlan;
 import dev.tc4port.thaumcraft.api.wand.WandApi;
-import dev.tc4port.thaumcraft.api.wand.WandCapSpec;
 import dev.tc4port.thaumcraft.api.wand.WandMaterialId;
 import dev.tc4port.thaumcraft.api.wand.WandPartApi;
-import dev.tc4port.thaumcraft.api.wand.WandRechargeSpec;
-import dev.tc4port.thaumcraft.api.wand.WandRodSpec;
+import dev.tc4port.thaumcraft.api.wand.pipeline.WandContinuation;
+import dev.tc4port.thaumcraft.api.wand.pipeline.WandPipelineApi;
+import dev.tc4port.thaumcraft.api.wand.pipeline.WandPipelineHandler;
+import dev.tc4port.thaumcraft.api.wand.pipeline.WandVisStages;
 import fr.wind_blade.isorropia.Isorropia;
+import fr.wind_blade.isorropia.common.compat.VisCompat;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Set;
-
-/**
- * TH's disposable crystal wand, split into the rod and cap TC4R builds wands from. TH registered both parts at
- * startup ({@code ROD_CRYSTAL} / {@code CAP_CRYSTAL}); here they are installed through {@link WandPartApi} because
- * TC4R's data-driven parts need a raw part item and a tag, and this wand is never assembled by hand.
- *
- * <p>TH's rift hands out a wand of these parts charged to the brim: a huge capacity (250 vis a primal) that, in TH,
- * could never recharge. TC4R has no "disposable" flag, so the wand this makes is a normal one; the rift simply
- * creates it already full, which is the only way it is ever obtained.</p>
- */
+/** The rift supplies the initial charge. The crystal rod's data pack binding prevents later refills. */
 public final class CrystalWandParts {
-    /** One material id for both parts, as TH named its rod and cap "disposable" alike. */
     public static final WandMaterialId ROD = WandMaterialId.of(Isorropia.id("crystal"));
     public static final WandMaterialId CAP = WandMaterialId.of(Isorropia.id("crystal"));
-
-    private static final int CRAFT_COST = 99;
-    private static final int ORDER = 100;
 
     private CrystalWandParts() {
     }
 
-    /** Installs the crystal rod and cap. Call once, from the common setup phase. */
     public static void register() {
-        // TH's WandRod("disposable", 250, ..., 99, crystalRod.png), glowing, and not a staff.
-        WandPartApi.registerRod(new WandRodSpec(Isorropia.id("crystal_wand_rod"), ROD, 250, CRAFT_COST,
-                WandRechargeSpec.none(), ResearchRequirement.none(),
-                Isorropia.id("textures/models/crystal_rod.png"), false, true, false, ORDER));
-        // TH's WandCap("disposable", 0.9F, ..., 99) with crystalCap.png: the same 0.9 discount as thaumium.
-        WandPartApi.registerCap(new WandCapSpec(Isorropia.id("crystal_wand_cap"), CAP, 0.9F, Set.of(), 0.9F,
-                Isorropia.id("textures/models/crystal_cap.png"), CRAFT_COST, ResearchRequirement.none(), ORDER));
+        WandPipelineApi.define(Isorropia.id("disposable"), WandVisStages.CHANGE, new Disposable());
     }
 
-    /** The wand the rift hands out: a crystal rod and cap, charged to the brim. */
+    private static final class Disposable implements WandPipelineHandler<WandVisStages.Change, VisChangePlan> {
+        // A plain simulated debit cannot refill the wand. Omit @Override to compile against TC4R 20820,
+        // whose WandPipelineHandler predates this opt-in.
+        public boolean allowsPlainPaymentSimulation() {
+            return true;
+        }
+
+        @Override
+        public VisChangePlan handle(WandVisStages.Change change,
+                WandContinuation<WandVisStages.Change, VisChangePlan> next) {
+            // Reject mixed transfers as a whole, before anything can settle against the source.
+            if (addsVis(change.request().deltasCentivis().values())) return VisChangePlan.none();
+
+            // Allow spending and extraction, unless another handler turns them into a refill.
+            var plan = next.proceed(change);
+            return addsVis(plan.deltasCentivis().values()) ? VisChangePlan.none() : plan;
+        }
+    }
+
+    private static boolean addsVis(Iterable<Integer> deltas) {
+        for (int delta : deltas) {
+            if (delta > 0) return true;
+        }
+        return false;
+    }
+
+    /** Returns an empty stack when the current data packs cannot produce a usable wand. */
     public static ItemStack chargedWand() {
-        return WandApi.createFullyCharged(ROD, CAP);
+        // TC4R preserves unknown material IDs on zero-capacity wands. Check both live definitions first.
+        if (WandPartApi.rod(ROD).isEmpty() || WandPartApi.cap(CAP).isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack wand = WandApi.createFullyCharged(ROD, CAP);
+        // A capacity handler or a data pack can also leave every channel empty.
+        var view = VisCompat.wandView(wand).orElse(null);
+        if (view == null) return ItemStack.EMPTY;
+        for (var channel : view.visCentivis().entrySet()) {
+            if (channel.getValue() > 0 && view.capacityCentivis().getOrDefault(channel.getKey(), 0) > 0) {
+                return wand;
+            }
+        }
+        return ItemStack.EMPTY;
     }
 }

@@ -1,23 +1,23 @@
 {
-  "coordinate": "dev.tc4port:thaumcraft-neoforge:0.1.0-20816",
-  "runtime_version": "4.2.3.5-1.21.1-port.0.1.0-20816",
-  "source": "thaumcraft-4-reconstructed 534ccbf5ec01989173ceb30456ba3b4305c81032 (TC4R build 20816)",
+  "coordinate": "dev.tc4port:thaumcraft-neoforge:0.1.0-20820",
+  "runtime_version": "4.2.3.5-1.21.1-port.0.1.0-20820",
+  "source": "thaumcraft-4-reconstructed 189fee8c913c36c570dc12dfae2308185d0196c4 (TC4R build 20820)",
   "artifacts": [
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20816/thaumcraft-neoforge-0.1.0-20816-api.jar",
-      "sha256": "f29fce6c98dd4c04baec78d3db3067c82908992a198e2860f9716203ff8e7439"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20820/thaumcraft-neoforge-0.1.0-20820-api.jar",
+      "sha256": "847559788fc895a23f6f040075c5b9c2c4cafd5da3fc13e2828038bb770d552e"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20816/thaumcraft-neoforge-0.1.0-20816-sources.jar",
-      "sha256": "a430c7cfb26c7e8d00bd0d7344516012672166e4a44b72bff464cd0db4215023"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20820/thaumcraft-neoforge-0.1.0-20820-sources.jar",
+      "sha256": "5541660694f09c3ed18e487d2259827f5fea5cc5650685872d6f8f59e498f958"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20816/thaumcraft-neoforge-0.1.0-20816.jar",
-      "sha256": "516ab62ccc4611388264698d29eb95519e442102fdb2c5acf41ef5cd6ef57ac8"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20820/thaumcraft-neoforge-0.1.0-20820.jar",
+      "sha256": "bdb3437c031c7a05927a2a1e24e8ff96158a506ffa0121ceee26c888c5f99cf9"
     },
     {
-      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20816/thaumcraft-neoforge-0.1.0-20816.pom",
-      "sha256": "50de6a19139d8738704f009dd72d449e2f6734e28c0d410881a6a0c160ea72b3"
+      "path": "dev/tc4port/thaumcraft-neoforge/0.1.0-20820/thaumcraft-neoforge-0.1.0-20820.pom",
+      "sha256": "0bbcc380b8c5eb80c87630224bd0ab43f05b5c848d526039c147ba7cc25ced47"
     }
   ]
 }

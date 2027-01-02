@@ -1,0 +1,10 @@
+{
+  "item": "isorropia:crystal_wand",
+  "base_cost_modifier": 0.9,
+  "special_cost_modifier_aspects": [],
+  "special_cost_modifier": 0.9,
+  "texture": "isorropia:textures/models/crystal_cap.png",
+  "craft_cost": 99,
+  "assembly_mode": "runtime_only",
+  "order": 100
+}
